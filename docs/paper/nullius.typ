@@ -1,4 +1,4 @@
-// Build from docs/paper with: typst compile nullius.typ nullius.pdf
+// Build from docs/paper with: typst compile --pdf-standard a-4 nullius.typ nullius.pdf
 #import "layout.typ": *
 #show: publication.with("en")
 #set document(
@@ -14,17 +14,21 @@
 #text(size: 35pt, weight: "bold")[Nullius]
 #v(-2pt)
 #block[#set par(leading: 0.36em, justify: false)
-  #text(size: 24pt, weight: "bold")[An Evidence-Gated Architecture for Autonomous Scientific Research on a Local Machine]]
+  #text(size: 23pt, hyphenate: false, weight: "bold")[An Evidence-Gated Architecture for#linebreak()Autonomous Scientific Research#linebreak()on a Local Machine]]
 #v(2pt)
-#text(font: "Libertinus Sans", size: 11pt, weight: "bold")[Mikoto Perut] #small[· Studio Uchu]
+#text(font: "Helvetica Neue", size: 11pt, weight: "bold")[Mikoto Perut] #small[· Studio Uchu]
 #v(3pt)
 #small[Typst edition · 4 December 2026. Based on the archived paper dated July 2026.]
 #runhead[Abstract]
+#block[
+#set text(size: 10.2pt)
+#set par(leading: .49em)
 Large language models (LLMs)#footnote[A #emph[large language model] is a neural network trained on very large text corpora to predict text. Systems such as GPT and Claude belong to this family. They are fluent but not inherently truthful: they can produce confident statements with no factual basis, a failure mode called #emph[hallucination].] can now draft research plans, write analysis code, and compose manuscripts, yet evaluations of autonomous "AI scientist" systems repeatedly report fabricated or unsupported numbers, unreliable literature handling, and experiments that fail or cannot be reproduced. We present #smallcaps[Nullius], a local-first desktop workbench for LLM-driven research whose central design rule is borrowed from the motto of the Royal Society --- #emph[nullius in verba], "take nobody's word for it." Nullius never trusts model output directly. Every quantitative claim must trace to an artifact produced by locally executed code; every citation must resolve against a bibliographic registry and survive title, author, year, and retraction checks; and every manuscript revision passes through a deterministic gate that rejects untraceable content #emph[before] it is written, even in fully autonomous operation. Generation and verification are separated across independently configured model roles, generated code runs inside a deny-by-default sandbox with resource limits, and a streaming console exposes every prompt, response, and intermediate reasoning trace for audit. We describe the architecture, the integrity gates and the adversarial test suite that guards them, and the concurrency model that parallelizes independent research lanes while keeping a single writer for the shared manuscript. In a controlled case study, the same inexpensive model that silently mis-estimates a regression slope by 35% when asked directly produces, under Nullius, a sandbox-executed estimate within 0.02% of truth --- and its one attempt to embellish the manuscript with uncomputed statistics is rejected at the write boundary. We argue that layering cheap, deterministic verification around inherently unreliable generators is a practical recipe for trustworthy machine-assisted science.
+]
 
-#figure(image("figures/glance.png", width: 94%, alt: "Overview of the failure modes, write-boundary gate, execution evidence, and reviewer."), caption: [#strong[Nullius at a glance.] The recurring failures of autonomous "AI scientist" systems (left) are made structurally unavailable by one rule (center): a deterministic gate stands between every model output and the manuscript, backed by sandboxed execution and an independent reviewer (bottom). What survives the gate carries the guarantees on the right.]) <fig:glance>
+#figure(image("figures/glance.png", width: 88%, alt: "Overview of the failure modes, write-boundary gate, execution evidence, and reviewer."), caption: [#strong[Nullius at a glance.] The recurring failures of autonomous "AI scientist" systems (left) are made structurally unavailable by one rule (center): a deterministic gate stands between every model output and the manuscript, backed by sandboxed execution and an independent reviewer (bottom). What survives the gate carries the guarantees on the right.]) <fig:glance>
 
-#pagebreak()
+#pagebreak(weak: true)
 = Introduction
 <introduction>
 Recent systems have demonstrated that LLM agents#footnote[An #emph[agent] is an LLM wrapped in a control loop that lets it take actions --- run code, search literature, edit files --- rather than only produce text. A #emph[harness] is the surrounding software that orchestrates those actions.] can carry a research project from question to manuscript with little human input. Independent evaluation, however, documents a discouraging pattern: a substantial share of automatically generated experiments fail outright, literature reviews and novelty assessments are unreliable, and the recurring failures are not exotic. They are fabricated or subtly wrong numbers, citations to papers that do not exist or do not say what is claimed, conclusions drawn from code that was never actually executed, and results that cannot be regenerated from the recorded materials @beel2025.
@@ -110,7 +114,7 @@ The naive check --- "does the number appear as a substring of any artifact?" ---
 
 == Citation verification beyond existence
 <citation-verification-beyond-existence>
-The characteristic LLM citation failure is not an obviously fake reference but a #emph[plausible] one @beel2025. The gate therefore requires more than resolution: the locally recorded title must match the registered title under a symmetric Dice coefficient#footnote[The Dice coefficient between two token sets $A, B$ is $(2 abs(A sect B)) / (abs(A) + abs(B))$. Being symmetric, it rejects the spoof where a short generic title ("Deep Learning") hides inside a long real one.] with a length-ratio guard, at least one author family name must overlap, a year discrepancy beyond one is rejected, and Crossref retraction relations mark the work as #emph[retracted] and permanently inadmissible. User-imported references are honored only if they carry a resolvable pointer (DOI or URL) --- a bare title is indistinguishable from a fabrication. An optional advisory layer fetches the cited work's abstract and asks the reviewer role whether it supports the specific claim; because this judgment is itself an LLM output, it annotates but never gates.
+The characteristic LLM citation failure is not an obviously fake reference but a #emph[plausible] one @beel2025. The gate therefore requires more than resolution: the locally recorded title must match the registered title under a symmetric Dice coefficient#footnote[The Dice coefficient between two token sets $A, B$ is $(2 abs(A ∩ B)) / (abs(A) + abs(B))$. Being symmetric, it rejects the spoof where a short generic title ("Deep Learning") hides inside a long real one.] with a length-ratio guard, at least one author family name must overlap, a year discrepancy beyond one is rejected, and Crossref retraction relations mark the work as #emph[retracted] and permanently inadmissible. User-imported references are honored only if they carry a resolvable pointer (DOI or URL) --- a bare title is indistinguishable from a fabrication. An optional advisory layer fetches the cited work's abstract and asks the reviewer role whether it supports the specific claim; because this judgment is itself an LLM output, it annotates but never gates.
 
 == Reproducibility as re-execution
 <reproducibility-as-re-execution>

@@ -1,4 +1,4 @@
-// docs/paper で実行: typst compile nullius-ja.typ nullius-ja.pdf
+// docs/paper で実行: typst compile --pdf-standard a-4 nullius-ja.typ nullius-ja.pdf
 #import "layout.typ": *
 #show: publication.with("ja")
 #set document(title: "Nullius — AI が書いた研究の数値を実行記録に結び付ける", author: "Mikoto Perut", description: "2026年7月付の英語原論文に基づく日本語解説版", date: datetime(year: 2026, month: 12, day: 4))

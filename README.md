@@ -1,4 +1,8 @@
-<p align="center"><strong><a href="https://mikopoto.github.io/nullius/paper/nullius.pdf">Read the paper (English PDF)</a></strong> · <a href="https://mikopoto.github.io/nullius/">Web reader</a> · <a href="docs/paper/nullius.typ">Typst source</a> · <a href="docs/paper/nullius-ja.typ" lang="ja">日本語解説の原稿</a></p>
+<p align="center">
+  <a href="https://mikopoto.github.io/nullius/paper/nullius.pdf"><img src="docs/paper/first-page.png" width="370" alt="First page of the Nullius research paper. Open the full PDF."></a><br>
+  <strong><a href="https://mikopoto.github.io/nullius/paper/nullius.pdf">English paper (PDF)</a> · <a href="https://mikopoto.github.io/nullius/paper/nullius-ja.pdf" lang="ja">日本語解説 (PDF)</a></strong><br>
+  <a href="https://mikopoto.github.io/nullius/">Web reader</a> · <a href="docs/paper/nullius.typ">Typst source</a> · <a href="docs/paper/evaluation/">Evaluation artifacts</a>
+</p>
 
 <p align="center">
   <img src="apps/desktop/src-tauri/icons/icon.png" alt="Nullius app icon" width="120" height="120">
@@ -256,6 +260,8 @@ Honest boundary: the gates enforce **factual traceability, not methodological so
 TypeScript monorepo: `packages/core` (gates + orchestrator, UI-independent), `packages/conformance` (language-independent JSON test vectors — the spec), `packages/cli`, `packages/server` (HTTP/WebSocket), `apps/desktop` (Tauri v2 + React). Generated Python runs by default in a **WebAssembly sandbox** (Pyodide) where network access is structurally absent — no Docker required, identical on all three OSes; macOS `sandbox-exec` and Docker backends are available for full CPython. If no sandbox can be established, execution is refused, never downgraded.
 
 Architecture, gate algorithms, threat model, and the case study are documented in the paper: [`docs/paper/nullius.pdf`](docs/paper/nullius.pdf).
+
+The December 2026 Typst edition preserves the July study and the archived evaluation artifacts. The [original TeX paper and PDF](https://github.com/Mikopoto/nullius/tree/25aa809f9801ad53e571aee000f7ba63b9888daa/docs/paper) remain available. To rebuild the new edition, run `typst compile --pdf-standard a-4 nullius.typ nullius.pdf` from `docs/paper`. Use `nullius-ja.typ` and `nullius-ja.pdf` for the Japanese companion.
 
 ## Status: what is solid, what is not yet
 

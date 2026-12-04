@@ -52,16 +52,40 @@
 <body>
 <header class="paper-bar"><div>
   <h1>Nullius</h1>
+  <a id="en-paper" href="?lang=en" lang="en" hreflang="en" aria-current="page">English</a>
+  <a id="ja-paper" href="?lang=ja" lang="ja" hreflang="ja">日本語解説</a>
   <a href="#project">The project</a>
   <a id="paper-source" href="https://github.com/Mikopoto/nullius/blob/main/docs/paper/nullius.typ">Typst</a>
   <a id="direct-paper" class="paper-open" href="paper/nullius.pdf">Open PDF</a>
 </div></header>
 <section class="paper-reader" aria-label="Research paper">
   <object id="paper" data="paper/nullius.pdf#page=1&amp;view=FitH" type="application/pdf" aria-label="Nullius research paper, in English">
-    <a class="paper-fallback" href="paper/nullius.pdf">Read the full paper (English PDF)</a>
+    <a class="paper-fallback" href="paper/nullius.pdf"><img src="paper/first-page.png" alt="First page of the Nullius research paper" width="650" height="920"><span>Read the full paper (PDF)</span></a>
   </object>
+  <noscript><a href="paper/nullius.pdf">English PDF</a> · <a href="paper/nullius-ja.pdf" lang="ja">日本語解説 PDF</a></noscript>
 </section>
-
+<script>
+  if (new URLSearchParams(location.search).get("lang") === "ja") {
+    const path = "paper/nullius-ja.pdf";
+    const paper = document.getElementById("paper");
+    paper.data = path + "#page=1&view=FitH";
+    paper.setAttribute("aria-label", "Nullius 日本語解説版");
+    paper.lang = "ja";
+    document.getElementById("en-paper").removeAttribute("aria-current");
+    document.getElementById("ja-paper").setAttribute("aria-current", "page");
+    const direct = document.getElementById("direct-paper");
+    direct.href = path;
+    direct.textContent = "PDF を開く";
+    direct.lang = "ja";
+    document.getElementById("paper-source").href = "https://github.com/Mikopoto/nullius/blob/main/docs/paper/nullius-ja.typ";
+    const fallback = paper.querySelector(".paper-fallback");
+    fallback.href = path;
+    const preview = fallback.querySelector("img");
+    preview.src = "paper/first-page-ja.png";
+    preview.alt = "Nullius 日本語解説版の第1ページ";
+    fallback.querySelector("span").textContent = "日本語解説を読む（PDF）";
+  }
+</script>
 <div class="wrap" id="project">
   <h2 class="project-title">Nullius</h2>
   <p class="motto">Nullius in verba — take nobody's word for it.</p>

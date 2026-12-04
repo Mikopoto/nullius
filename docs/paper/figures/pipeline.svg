@@ -18,12 +18,12 @@
   </g>
   <g fill="#eef5ef" stroke="#407552" stroke-width="1.2"><rect x="198" y="85" width="141" height="46" rx="4"/><rect x="379" y="85" width="141" height="46" rx="4"/></g>
   <rect x="198" y="158" width="141" height="46" rx="4" fill="#faf1ee" stroke="#9e4138" stroke-width="1.4"/>
-  <g font-family="Libertinus Sans, Arial, sans-serif" text-anchor="middle" fill="#1e3344" font-size="16" font-weight="bold">
+  <g font-family="Helvetica Neue, Arial, sans-serif" text-anchor="middle" fill="#1e3344" font-size="16" font-weight="bold">
     <text x="88" y="33">Planner</text><text x="268" y="33">Executor</text><text x="449" y="33">Sandbox</text><text x="632" y="33">Reviewer</text>
     <text x="268" y="105">Claim ledger</text><text x="449" y="105">Evidence bank</text>
     <text x="268" y="178" fill="#853c34">Deterministic gate</text><text x="449" y="178">Manuscript</text><text x="632" y="178">Final output</text>
   </g>
-  <g font-family="Libertinus Sans, Arial, sans-serif" text-anchor="middle" fill="#3e505c" font-size="12">
+  <g font-family="Helvetica Neue, Arial, sans-serif" text-anchor="middle" fill="#3e505c" font-size="12">
     <text x="88" y="49">consensus plans</text><text x="268" y="49">node draft and code</text><text x="449" y="49">local Python run</text><text x="632" y="49">independent model</text>
     <text x="268" y="122">claims → evidence</text><text x="449" y="122">artifacts and hashes</text>
     <text x="268" y="195">numbers and citations</text><text x="449" y="195">report.qmd</text><text x="632" y="195">PDF or slides</text>
