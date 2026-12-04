@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="216" viewBox="0 0 744 216" role="img" aria-labelledby="title description">
+  <title id="title">How evidence reaches a Nullius manuscript</title>
+  <desc id="description">The planner hands a task to the executor, whose code runs in the sandbox. The sandbox and reviewer feed the evidence bank. The claim ledger passes evidence-linked claims to a deterministic gate. Passing claims enter the manuscript and can reach final output. Rejected drafts return to the executor.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#516271" stroke-width="1.5"/></marker>
+    <marker id="revise" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#9e4138" stroke-width="1.5"/></marker>
+  </defs>
+  <g stroke="#516271" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M158 35 H197"/><path d="M339 35 H378"/><path d="M520 35 H559"/>
+    <path d="M449 59 V84"/><path d="M632 59 V108 H525"/><path d="M377 108 H341"/>
+    <path d="M267 131 V156"/><path d="M339 181 H378"/><path d="M520 181 H559"/>
+  </g>
+  <path d="M196 181 H147 Q136 181 136 170 V101 Q136 92 147 92 H211 V61" fill="none" stroke="#9e4138" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#revise)"/>
+  <g fill="#edf2f7" stroke="#365d7e" stroke-width="1.2">
+    <rect x="17" y="12" width="141" height="46" rx="4"/><rect x="198" y="12" width="141" height="46" rx="4"/>
+    <rect x="379" y="12" width="141" height="46" rx="4"/><rect x="560" y="12" width="144" height="46" rx="4"/>
+    <rect x="379" y="158" width="141" height="46" rx="4"/><rect x="560" y="158" width="144" height="46" rx="4"/>
+  </g>
+  <g fill="#eef5ef" stroke="#407552" stroke-width="1.2"><rect x="198" y="85" width="141" height="46" rx="4"/><rect x="379" y="85" width="141" height="46" rx="4"/></g>
+  <rect x="198" y="158" width="141" height="46" rx="4" fill="#faf1ee" stroke="#9e4138" stroke-width="1.4"/>
+  <g font-family="Libertinus Sans, Arial, sans-serif" text-anchor="middle" fill="#1e3344" font-size="16" font-weight="bold">
+    <text x="88" y="33">Planner</text><text x="268" y="33">Executor</text><text x="449" y="33">Sandbox</text><text x="632" y="33">Reviewer</text>
+    <text x="268" y="105">Claim ledger</text><text x="449" y="105">Evidence bank</text>
+    <text x="268" y="178" fill="#853c34">Deterministic gate</text><text x="449" y="178">Manuscript</text><text x="632" y="178">Final output</text>
+  </g>
+  <g font-family="Libertinus Sans, Arial, sans-serif" text-anchor="middle" fill="#3e505c" font-size="12">
+    <text x="88" y="49">consensus plans</text><text x="268" y="49">node draft and code</text><text x="449" y="49">local Python run</text><text x="632" y="49">independent model</text>
+    <text x="268" y="122">claims → evidence</text><text x="449" y="122">artifacts and hashes</text>
+    <text x="268" y="195">numbers and citations</text><text x="449" y="195">report.qmd</text><text x="632" y="195">PDF or slides</text>
+    <text x="94" y="145" fill="#853c34">reject / revise</text><text x="359" y="174">pass</text><text x="540" y="174">ready</text>
+  </g>
+</svg>
