@@ -1,3 +1,5 @@
+<p align="center"><strong><a href="https://mikopoto.github.io/nullius/paper/nullius.pdf">Read the paper (English PDF)</a></strong> · <a href="https://mikopoto.github.io/nullius/">Web reader</a> · <a href="docs/paper/nullius.typ">Typst source</a> · <a href="docs/paper/nullius-ja.typ" lang="ja">日本語解説の原稿</a></p>
+
 <p align="center">
   <img src="apps/desktop/src-tauri/icons/icon.png" alt="Nullius app icon" width="120" height="120">
 </p>
